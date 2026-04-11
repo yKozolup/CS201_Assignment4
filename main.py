@@ -10,3 +10,5 @@ filtered_df = df[df["distance"] > mean_distance]
 print(f"Max distance: {max_distance}")
 print(f"Mean distance: {mean_distance}")
 print(filtered_df)
+
+filtered_df.to_json("filtered_df.json", orient="records", indent=4)
