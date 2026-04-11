@@ -18,7 +18,7 @@ plt.figure(figsize=(8,4))
 
 plt.plot(df["x"], df["y"], label = "random walk")
 plt.plot([0], [0], marker= "*", label = "starting point", color = "red")
-plt.plot([-2], [-8], marker= "*", label = "starting point", color = "purple")
+plt.plot([-2], [-8], marker= "*", label = "end point", color = "purple")
 plt.xlabel("x coordinate")
 plt.ylabel("y coordinate")
 plt.legend()
