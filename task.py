@@ -4,11 +4,7 @@ import matplotlib.pyplot as plt
 
 df=pd.read_csv("random_walk.csv")
 
-def walk_distance(step): #рахує відстань від центру за піфагором
-    distance = np.sqrt(df.loc[step, "x"]**2 + df.loc[step, "y"]**2)
-    return distance
-
-df["distance"] = walk_distance(df["step"])
+df["distance"] = np.sqrt(df["x"]**2 + df["y"]**2)      #рахує відстань за Піфагором
 
 max_distance = np.max(df["distance"])
 avrg_distance = np.average(df["distance"])
