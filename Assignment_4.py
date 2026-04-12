@@ -9,3 +9,6 @@ maximum = max(df["distance"])
 print(maximum)
 mean = df["distance"].mean()
 print(mean)
+#new data frame that consists of rows where distance is greater than mean
+gtm = df[df["distance"] > mean]
+print(gtm)
