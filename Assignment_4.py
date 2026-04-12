@@ -16,3 +16,25 @@ print(filtered_walk)
 
 df.to_json('filtered_walk.jsonl', orient='records', lines=True)
 
+plt.figure(figsize=(10, 10))
+plt.title("Trajectory of random wandering")
+plt.xlabel("x")
+plt.ylabel("y")
+
+#graph plotting the trajectory of random wandering.
+plt.plot(df["x"], df["y"], marker='o', label="trajectory", alpha=0.5)
+
+#scatter graph for the starting point so it may be highlighted.
+plt.scatter(df["x"].iloc[0], df["y"].iloc[0],
+            color="green", s=100, label="starting point", zorder=5)
+
+#scatter graph for the end point so it may be highlighted.
+plt.scatter(df["x"].iloc[-1], df["y"].iloc[-1],
+            color="red", s=100, label="end point", zorder=5)
+
+plt.legend()
+plt.show()
+
+
+
+
