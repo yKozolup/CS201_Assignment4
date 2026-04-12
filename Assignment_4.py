@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 df = pd.read_csv("random_walk.csv")
 
@@ -10,5 +11,8 @@ print(maximum)
 mean = df["distance"].mean()
 print(mean)
 #new data frame that consists of rows where distance is greater than mean
-gtm = df[df["distance"] > mean]
-print(gtm)
+filtered_walk = df[df["distance"] > mean]
+print(filtered_walk)
+
+df.to_json('filtered_walk.jsonl', orient='records', lines=True)
+
