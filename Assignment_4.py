@@ -7,11 +7,12 @@ df = pd.read_csv("random_walk.csv")
 df["distance"] = (df["x"]**2 + df["y"]**2 )**0.5
 
 maximum = max(df["distance"])
-print(maximum)
+print(f' The maximum distance is: {maximum}')
 mean = df["distance"].mean()
-print(mean)
+print(f' The mean distance is: {mean}')
 #new data frame that consists of rows where distance is greater than mean
 filtered_walk = df[df["distance"] > mean]
+print('The table of steps with distance from (0,0) greater than the mean:')
 print(filtered_walk)
 
 df.to_json('filtered_walk.jsonl', orient='records', lines=True)
