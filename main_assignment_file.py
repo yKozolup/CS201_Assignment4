@@ -9,3 +9,5 @@ print(df.head())
 df_stats = df["distance"].describe()
 print(f"Середня відстань від центру: {df_stats["mean"]}\n"
       f"Максимальна відстань від центру: {df_stats["max"]}")
+big_distance = df[df["distance"] > df_stats["mean"]]
+print(big_distance)
