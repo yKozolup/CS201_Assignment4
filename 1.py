@@ -2,5 +2,6 @@
 import pandas as pd
 import numpy as np
 df = pd.read_csv('random_walk.csv')
+df['Distance'] = round((np.sqrt(df['x']**2 + df['y']**2)), 2)
 print(df.head(301))
 
