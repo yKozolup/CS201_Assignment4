@@ -9,5 +9,5 @@ sd = df[df['Distance'] > mean_dist]
 print(f"Significant_deviations:{sd}")
 print(f"Max Distance:{max_dist}")
 print(f"Mean distance: {mean_dist}")
-
+sd.to_json('filtered_walk.json', orient='records', indent=4)
 
