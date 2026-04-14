@@ -12,6 +12,8 @@ print(max_distance)
 print(mean_distance)
 
 
-filtrated = df[df["distance"] > mean_distance]
-print(filtrated)
-filtrated.to_json('filtered_walk.json', orient='records')
+filtered = df[df["distance"] > mean_distance]
+print(filtered)
+filtered.to_json('filtered_walk.json', orient='records')
+
+
