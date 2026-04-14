@@ -8,8 +8,8 @@ df['distance'] = (df['x']**2 + df['y']**2)**0.5
 
 max_distance = round(df["distance"].max(), 3)
 mean_distance = round(df["distance"].mean(), 3)
-print(max_distance)
-print(mean_distance)
+print(f"Максимальне значення = {max_distance}")
+print(f"Середнє значення = {mean_distance}")
 
 
 filtered = df[df["distance"] > mean_distance]
