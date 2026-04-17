@@ -9,3 +9,4 @@ mean = DataFrame['distance'].mean()
 print(f"Максимальна відстань від центру: {max}")
 print(f"Середня відстань від центру: {mean}")
 DataFrame_filtered = DataFrame[DataFrame['distance'] > mean]
+DataFrame_filtered.to_json('filtered_walk.json', orient='records', indent=4)
