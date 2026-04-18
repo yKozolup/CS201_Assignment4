@@ -4,7 +4,8 @@ import matplotlib.pyplot as plt
 
 
 def main():
-    pass
+
+    df = pd.read_csv("random_walk.csv") #Зчитування даних з CSV у DataFrame
 
 
 if __name__ == "__main__":
