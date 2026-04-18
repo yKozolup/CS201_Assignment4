@@ -19,5 +19,13 @@ def main():
     print("\nТочки значних відхилень:")
     print(filtered.to_string(index=False))
 
+    filtered.to_json(
+        "filtered_walk.json",
+        orient="records",
+        indent=2,
+        force_ascii=False,
+    ) #Експорт у JSON
+    print("\nВідфільтровані дані збережено у filtered_walk.json")
+
 if __name__ == "__main__":
     main()
