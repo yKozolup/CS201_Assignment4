@@ -27,5 +27,52 @@ def main():
     ) #Експорт у JSON
     print("\nВідфільтровані дані збережено у filtered_walk.json")
 
-if __name__ == "__main__":
-    main()
+    fig, ax = plt.subplots(figsize=(9, 7)) #Візуалізація траєкторії
+
+    #Сама лінія блукання
+    ax.plot(
+        df["x"], df["y"],
+        color="#4c72b0",
+        linewidth=1.1,
+        alpha=0.85,
+        label="Траєкторія блукання",
+    )
+
+    start = df.iloc[0] #Стартова точка, зелене коло
+    ax.scatter(
+        start["x"], start["y"],
+        color="#2ca02c",
+        s=160,
+        zorder=5,
+        edgecolor="black",
+        label=f"Старт ({start['x']:.0f}, {start['y']:.0f})",
+    )
+
+    end = df.iloc[-1] #Кінцева точка, червоний хрестик
+    ax.scatter(
+        end["x"], end["y"],
+        color="#d62728",
+        s=180,
+        zorder=5,
+        marker="X",
+        edgecolor="black",
+        label=f"Фініш ({end['x']:.2f}, {end['y']:.2f})",
+    )
+
+    #Осі координат
+    ax.axhline(0, color="gray", linewidth=0.6, linestyle="--", alpha=0.6)
+    ax.axvline(0, color="gray", linewidth=0.6, linestyle="--", alpha=0.6)
+
+    ax.set_title("Двовимірне випадкове блукання", fontsize=14)
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.grid(True, alpha=0.3)
+    ax.legend(loc="best")
+    ax.set_aspect("equal", adjustable="datalim")
+
+    plt.tight_layout()
+    plt.savefig("random_walk_plot.png", dpi=150)
+    plt.show()
+
+
+main()
