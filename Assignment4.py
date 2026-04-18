@@ -8,5 +8,10 @@ def main():
     df = pd.read_csv("random_walk.csv") #Зчитування даних з CSV у DataFrame
     df["distance"] = np.sqrt(df["x"] ** 2 + df["y"] ** 2) #Векторне обчислення евклідової відстані
 
+    max_dist = df["distance"].max() #Ключові статистики траєкторії
+    avg_dist = df["distance"].mean()
+    print(f"Максимальна відстань від центру: {max_dist:.4f}")
+    print(f"Середня відстань від центру: {avg_dist:.4f}")
+    
 if __name__ == "__main__":
     main()
