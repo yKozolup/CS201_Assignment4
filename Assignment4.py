@@ -12,6 +12,12 @@ def main():
     avg_dist = df["distance"].mean()
     print(f"Максимальна відстань від центру: {max_dist:.4f}")
     print(f"Середня відстань від центру: {avg_dist:.4f}")
-    
+
+    filtered = df[df["distance"] > avg_dist].reset_index(drop=True) #Фільтрація: кроки, де блукач відійшов далі за середню відстань
+
+    print(f"\nКроків зі значним відхиленням: {len(filtered)} з {len(df)}")
+    print("\nТочки значних відхилень:")
+    print(filtered.to_string(index=False))
+
 if __name__ == "__main__":
     main()
